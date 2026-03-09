@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Plataforma Educacional Moderna</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #00b4d8, #90e0ef);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow-x: hidden;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            position: relative;
+            height: 60vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #three-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        p.subtitle {
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: -120px auto 80px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .form-glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+
+        .form-glass h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        label {
+            display: block;
+            margin: 1.2rem 0 0.5rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.22);
+            box-shadow: 0 0 0 2px rgba(0,180,216,0.5);
+        }
+
+        .checkbox-container {
+            margin: 1.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .link-politica {
+            color: #90e0ef;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #00b4d8, #48cae4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,180,216,0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,180,216,0.6);
+        }
+
+        #politica-section {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            color: white;
+        }
+
+        .btn-action {
+            padding: 12px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .btn-aceitar { background: #00b4d8; color: white; border: none; }
+        .btn-voltar  { background: transparent; border: 1px solid white; color: white; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div id="three-container"></div>
+        <div class="hero-content">
+            <h1>EduLearn</h1>
+            <p class="subtitle">Aprenda de forma imersiva, interativa e personalizada</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-glass">
+            <h2>Cadastre-se Gratuitamente</h2>
+            <form id="cadastroForm">
+                <label for="nome">Nome completo *</label>
+                <input type="text" id="nome" required>
+
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" required>
+
+                <label for="telefone">Telefone (opcional)</label>
+                <input type="tel" id="telefone">
+
+                <div class="checkbox-container">
+                    <input type="checkbox" id="aceitoPolitica">
+                    <label for="aceitoPolitica">
+                        Li e concordo com a 
+                        <span class="link-politica" onclick="mostrarPoliticaAntes()">Política de Privacidade</span>
+                    </label>
+                </div>
+
+                <button type="button" onclick="tentarCadastrar()">Cadastrar</button>
+            </form>
+        </div>
+
+        <section id="politica-section">
+            <h1>Política de Privacidade - EduLearn</h1>
+            <p><strong>Última atualização: 09 de março de 2026</strong></p>
+
+            <h2>1. Introdução</h2>
+            <p>Bem-vindo à EduLearn, operada pela Empresa Fictícia EduTech LTDA. Estamos comprometidos em proteger sua privacidade em conformidade com a LGPD (Lei nº 13.709/2018).</p>
+
+            <h2>2. Dados Coletados</h2>
+            <ul>
+                <li>Nome e e-mail (obrigatórios)</li>
+                <li>Telefone (opcional)</li>
+                <li>Dados de navegação, IP, cookies (segurança e melhoria)</li>
+                <li>Progresso nos cursos e interações</li>
+            </ul>
+
+            <h2>3. Finalidade</h2>
+            <p>Acesso, personalização, notificações, análises agregadas e cumprimento legal.</p>
+
+            <h2>4. Compartilhamento</h2>
+            <p>Apenas com provedores essenciais (hospedagem, analytics) e autoridades quando exigido. Não vendemos dados.</p>
+
+            <h2>7. Seus Direitos (LGPD)</h2>
+            <p>Acesso, correção, exclusão, portabilidade. Contato: dpo@edulearn.com.br</p>
+
+            <div class="botoes-acao" style="text-align:center; margin-top:30px;">
+                <button class="btn-action btn-aceitar" onclick="confirmarCadastro()">Aceitei, continuar</button>
+                <button class="btn-action btn-voltar" onclick="fecharPolitica()">Voltar</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        © 2026 EduLearn • Feito com privacidade e imersão em mente
+    </footer>
+
+    <script>
+        // Three.js - Elemento 3D simples (esfera com luz + rotação)
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000, 0); // transparente
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('three-container').appendChild(renderer.domElement);
+
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16); // forma interessante e "educacional"
+        const material = new THREE.MeshStandardMaterial({
+            color: 0x00d4ff,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const torus = new THREE.Mesh(geometry, material);
+        scene.add(torus);
+
+        const light = new THREE.PointLight(0xffffff, 1.5);
+        light.position.set(30, 30, 30);
+        scene.add(light);
+
+        const ambient = new THREE.AmbientLight(0x404040);
+        scene.add(ambient);
+
+        camera.position.z = 40;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            torus.rotation.x += 0.005;
+            torus.rotation.y += 0.008;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsividade
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Lógica do formulário (igual antes)
+        const politica = document.getElementById('politica-section');
+        const checkbox = document.getElementById('aceitoPolitica');
+
+        function mostrarPoliticaAntes() {
+            politica.style.display = 'block';
+            politica.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function fecharPolitica() {
+            politica.style.display = 'none';
+            window.scrollTo({ top: document.querySelector('.form-glass').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function tentarCadastrar() {
+            if (!checkbox.checked) {
+                alert('Marque que concorda com a Política de Privacidade.');
+                return;
+            }
+            politica.style.display = 'block';
+            setTimeout(() => politica.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+        }
+
+        function confirmarCadastro() {
+            alert('Cadastro realizado! Bem-vindo à EduLearn (simulação)');
+            fecharPolitica();
+            document.getElementById('cadastroForm').reset();
+            checkbox.checked = false;
+        }
+    </script>
+</body>
+</html>
